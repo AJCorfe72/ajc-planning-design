@@ -32,12 +32,12 @@ function applyFilter(cat) {
     f.classList.toggle('is-active', on);
     f.setAttribute('aria-pressed', String(on));
   });
-  items.forEach(i => { i.hidden = !(cat === 'all' || i.dataset.category === cat); if (!i.hidden) i.classList.add('is-visible'); });
+  items.forEach(i => { i.hidden = i.dataset.category !== cat; if (!i.hidden) i.classList.add('is-visible'); });
 }
 filters.forEach(f => f.addEventListener('click', () => applyFilter(f.dataset.filter)));
 if (filters.length) {
   const hash = location.hash.replace('#', '');
-  if (['residential', 'commercial', 'energy'].includes(hash)) applyFilter(hash);
+  applyFilter(['residential', 'commercial', 'energy'].includes(hash) ? hash : 'residential');
 }
 
 // Lightbox
